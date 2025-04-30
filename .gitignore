@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# PyTorch/torch
+*.dll
+*.lib
+*.so
+*.dylib
+
+# Other large files
+*.pth
+*.bin
+*.h5
