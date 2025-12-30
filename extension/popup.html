@@ -1,15 +1,79 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Emotion Detector</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Emotion Detector</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="container">
-    <h1>🎭 Emotion Detector</h1>
-    <p>Analyzing YouTube comments...</p>
-    <div id="status"></div>
+  <div class="popup-container">
+    <header class="popup-header">
+      <div class="header-content">
+        <div class="logo-icon">🎭</div>
+        <div class="header-text">
+          <h1>Emotion Detector</h1>
+          <p class="subtitle">YouTube Comments Analysis</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="popup-main">
+      <div class="status-section">
+        <div class="status-card" id="statusCard">
+          <div class="status-indicator" id="statusIndicator">
+            <span class="status-dot"></span>
+          </div>
+          <div class="status-info">
+            <p class="status-title" id="statusTitle">Checking connection...</p>
+            <p class="status-description" id="statusDescription">Verifying backend server</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="emotions-legend">
+        <h3>Emotion Map</h3>
+        <div class="emotions-grid">
+          <div class="emotion-item">
+            <span class="emotion-icon" style="background-color: #ff6b6b;">😠</span>
+            <span class="emotion-label">Anger</span>
+          </div>
+          <div class="emotion-item">
+            <span class="emotion-icon" style="background-color: #636e72;">😨</span>
+            <span class="emotion-label">Fear</span>
+          </div>
+          <div class="emotion-item">
+            <span class="emotion-icon" style="background-color: #f8e45c;">😊</span>
+            <span class="emotion-label">Joy</span>
+          </div>
+          <div class="emotion-item">
+            <span class="emotion-icon" style="background-color: #ff7675;">❤️</span>
+            <span class="emotion-label">Love</span>
+          </div>
+          <div class="emotion-item">
+            <span class="emotion-icon" style="background-color: #74b9ff;">😢</span>
+            <span class="emotion-label">Sadness</span>
+          </div>
+          <div class="emotion-item">
+            <span class="emotion-icon" style="background-color: #a29bfe;">😲</span>
+            <span class="emotion-label">Surprise</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <div class="info-card">
+          <p class="info-text">
+            <strong>How it works:</strong> Visit any YouTube video and the extension will automatically analyze comments and display emotion badges.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="popup-footer">
+      <p class="footer-text">Powered by BERT Emotion Analysis</p>
+    </footer>
   </div>
-  <script src="content.js"></script>
+  <script src="popup.js"></script>
 </body>
 </html>
