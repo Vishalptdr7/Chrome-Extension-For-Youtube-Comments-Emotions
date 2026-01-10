@@ -1,24 +1,36 @@
+// Utility: fetch with timeout (to prevent hanging)
+async function fetchWithTimeout(url, options = {}, timeout = 5000) {
+  return Promise.race([
+    fetch(url, options),
+    new Promise((_, reject) =>
+      setTimeout(() => reject(new Error("Request timeout")), timeout)
+    ),
+  ]);
+}
+
 // Check backend connection status
 async function checkConnection() {
   const statusCard = document.getElementById("statusCard");
-  const statusIndicator = document.getElementById("statusIndicator");
   const statusTitle = document.getElementById("statusTitle");
   const statusDescription = document.getElementById("statusDescription");
 
+  if (!statusCard || !statusTitle || !statusDescription) return; // Safety check
+
   try {
-    const response = await fetch("http://localhost:5000/analyze", {
+    const response = await fetchWithTimeout("http://localhost:5000/analyze", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: "test" }),
+      body: JSON.stringify({ text: "connection_test" }),
     });
 
     if (response.ok) {
       statusCard.className = "status-card active";
       statusTitle.textContent = "Connected";
       statusDescription.textContent = "Backend server is running";
-    } else {
-      throw new Error("Server error");
+      return;
     }
+
+    throw new Error("Server error");
   } catch (error) {
     statusCard.className = "status-card error";
     statusTitle.textContent = "Disconnected";
